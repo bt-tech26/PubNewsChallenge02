@@ -1,0 +1,989 @@
+/* =============================================
+   PUB NEWS CHALLENGE - NBCU Branded Stylesheet
+   ============================================= */
+
+/* --- CSS Custom Properties --- */
+:root {
+  --nbc-red:     #EF1541;
+  --nbc-orange:  #FF7112;
+  --nbc-yellow:  #FCCC12;
+  --nbc-green:   #05AC3F;
+  --nbc-blue:    #069DE0;
+  --nbc-purple:  #6E55DC;
+  --nbcu-deep-purple: #400095;
+
+  --bg-primary:   #FFFFFF;
+  --bg-secondary: #F4F4F8;
+  --bg-dark:      #0D0D1A;
+  --text-primary: #1A1A2E;
+  --text-muted:   #666680;
+  --text-on-dark: #FFFFFF;
+
+  --correct-bg:     #E6F9EE;
+  --correct-border: var(--nbc-green);
+  --incorrect-bg:   #FFF0F3;
+
+  --peacock-gradient: linear-gradient(
+    90deg,
+    var(--nbc-red),
+    var(--nbc-orange),
+    var(--nbc-yellow),
+    var(--nbc-green),
+    var(--nbc-blue),
+    var(--nbc-purple)
+  );
+
+  --radius: 10px;
+  --shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+  --transition: 0.25s ease;
+}
+
+/* --- Reset & Base --- */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* --- Accessibility --- */
+.sr-only {
+  position: absolute;
+  width: 1px; height: 1px;
+  overflow: hidden;
+  clip: rect(0,0,0,0);
+  white-space: nowrap;
+}
+
+/* =============================================
+   HEADER
+   ============================================= */
+#header {
+  background: var(--bg-dark);
+  text-align: center;
+  padding: 20px 16px 0;
+  user-select: none;
+}
+
+.peacock-dots {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.dot {
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.dot-red    { background: var(--nbc-red);    transform: translateY(-8px); }
+.dot-orange { background: var(--nbc-orange); transform: translateY(-4px); }
+.dot-yellow { background: var(--nbc-yellow); transform: translateY(0); }
+.dot-green  { background: var(--nbc-green);  transform: translateY(0); }
+.dot-blue   { background: var(--nbc-blue);   transform: translateY(-4px); }
+.dot-purple { background: var(--nbc-purple); transform: translateY(-8px); }
+
+h1 {
+  font-size: clamp(1.4rem, 5vw, 2.2rem);
+  font-weight: 900;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-on-dark);
+  padding-bottom: 18px;
+}
+
+.peacock-bar {
+  height: 5px;
+  background: var(--peacock-gradient);
+  width: 100%;
+}
+
+/* =============================================
+   GAME INFO BAR
+   ============================================= */
+#game-info {
+  background: var(--nbcu-deep-purple);
+  color: var(--text-on-dark);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 20px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+}
+
+.game-info-btns {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+#stats-btn,
+#leaderboard-btn {
+  background: none;
+  border: none;
+  color: var(--text-on-dark);
+  cursor: pointer;
+  padding: 4px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  transition: opacity var(--transition);
+}
+
+#stats-btn:hover,
+#leaderboard-btn:hover { opacity: 0.75; }
+
+/* =============================================
+   MAIN GAME AREA
+   ============================================= */
+#game-area {
+  flex: 1;
+  width: 100%;
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 20px 16px 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* =============================================
+   BOOK PROGRESS INDICATOR
+   ============================================= */
+#book-progress {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 4px 0;
+}
+
+.progress-dots {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.progress-dot {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: #d0d0e0;
+  border: 2px solid #d0d0e0;
+  transition: all 0.3s ease;
+}
+
+.progress-dot.active {
+  background: var(--nbcu-deep-purple);
+  border-color: var(--nbcu-deep-purple);
+  transform: scale(1.35);
+  box-shadow: 0 0 0 3px rgba(64,0,149,0.18);
+}
+
+.progress-dot.won {
+  background: var(--nbc-green);
+  border-color: var(--nbc-green);
+}
+
+.progress-dot.lost {
+  background: var(--nbc-red);
+  border-color: var(--nbc-red);
+}
+
+#book-progress-label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+/* =============================================
+   CLUE CARDS
+   ============================================= */
+#clues-container {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.clue-card {
+  background: var(--bg-primary);
+  border-radius: var(--radius);
+  padding: 14px 18px;
+  border-left: 5px solid transparent;
+  box-shadow: var(--shadow);
+  transition: opacity var(--transition), transform var(--transition);
+}
+
+.clue-card[data-index="0"] { border-left-color: var(--nbc-red); }
+.clue-card[data-index="1"] { border-left-color: var(--nbc-orange); }
+.clue-card[data-index="2"] { border-left-color: var(--nbc-yellow); }
+.clue-card[data-index="3"] { border-left-color: var(--nbc-green); }
+.clue-card[data-index="4"] { border-left-color: var(--nbc-blue); }
+.clue-card[data-index="5"] { border-left-color: var(--nbc-purple); }
+
+.clue-card.locked {
+  opacity: 0.45;
+  background: var(--bg-secondary);
+}
+
+.clue-label {
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--text-muted);
+  margin-bottom: 4px;
+}
+
+.clue-text {
+  font-size: 1rem;
+  color: var(--text-primary);
+  line-height: 1.5;
+}
+
+.clue-card.locked .clue-text {
+  color: transparent;
+  background: #d0d0d8;
+  border-radius: 4px;
+  user-select: none;
+}
+
+.clue-card.revealed {
+  animation: slideIn 0.35s ease forwards;
+}
+
+@keyframes slideIn {
+  from { opacity: 0; transform: translateY(-6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* =============================================
+   GUESS SECTION
+   ============================================= */
+#guess-section {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+#guess-form {
+  display: flex;
+  gap: 10px;
+}
+
+#guess-input {
+  flex: 1;
+  padding: 13px 16px;
+  font-size: 1rem;
+  border: 2px solid #d0d0e0;
+  border-radius: var(--radius);
+  outline: none;
+  transition: border-color var(--transition);
+  background: var(--bg-primary);
+  color: var(--text-primary);
+}
+
+#guess-input:focus {
+  border-color: var(--nbcu-deep-purple);
+}
+
+#guess-input.shake {
+  animation: shake 0.4s ease;
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20%, 60%  { transform: translateX(-7px); }
+  40%, 80%  { transform: translateX(7px); }
+}
+
+#guess-btn {
+  background: var(--nbcu-deep-purple);
+  color: #fff;
+  border: none;
+  border-radius: var(--radius);
+  padding: 13px 22px;
+  font-size: 0.9rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  transition: background var(--transition), transform 0.1s;
+  white-space: nowrap;
+}
+
+#guess-btn:hover  { background: var(--nbc-purple); }
+#guess-btn:active { transform: scale(0.97); }
+
+#guess-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.secondary-btn {
+  background: none;
+  border: 2px solid var(--nbcu-deep-purple);
+  color: var(--nbcu-deep-purple);
+  border-radius: var(--radius);
+  padding: 9px 16px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background var(--transition), color var(--transition);
+}
+
+.secondary-btn:hover {
+  background: var(--nbcu-deep-purple);
+  color: #fff;
+}
+
+.secondary-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+#guesses-remaining {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+#remaining-count {
+  color: var(--nbcu-deep-purple);
+  font-weight: 800;
+}
+
+/* =============================================
+   GUESS HISTORY
+   ============================================= */
+#guess-history {
+  background: var(--bg-primary);
+  border-radius: var(--radius);
+  padding: 16px 18px;
+  box-shadow: var(--shadow);
+}
+
+#guess-history h3 {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--text-muted);
+  margin-bottom: 10px;
+}
+
+#guess-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.guess-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.95rem;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: var(--incorrect-bg);
+}
+
+.guess-item .guess-icon { font-size: 1rem; flex-shrink: 0; }
+.guess-item .guess-text { color: var(--text-primary); font-weight: 500; }
+
+/* =============================================
+   GAME OVER
+   ============================================= */
+#game-over {
+  background: var(--bg-primary);
+  border-radius: var(--radius);
+  padding: 28px 24px;
+  box-shadow: var(--shadow);
+  text-align: center;
+}
+
+#result-icon {
+  font-size: 3rem;
+  margin-bottom: 12px;
+}
+
+#result-title {
+  font-size: clamp(1.2rem, 4vw, 1.6rem);
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-primary);
+  margin-bottom: 6px;
+}
+
+#result-meta {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  margin-bottom: 14px;
+}
+
+#result-score {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--nbcu-deep-purple);
+  margin-bottom: 4px;
+}
+
+#result-rating {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--nbc-green);
+  margin-bottom: 22px;
+}
+
+#result-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 4px;
+}
+
+#result-rating.lost { color: var(--nbc-red); }
+
+.primary-btn {
+  display: inline-block;
+  background: var(--peacock-gradient);
+  color: #fff;
+  border: none;
+  border-radius: var(--radius);
+  padding: 13px 28px;
+  font-size: 1rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  transition: opacity var(--transition), transform 0.1s;
+}
+
+.primary-btn:hover  { opacity: 0.88; }
+.primary-btn:active { transform: scale(0.97); }
+
+#next-game-msg {
+  margin-top: 18px;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+/* =============================================
+   WIN CELEBRATION
+   ============================================= */
+@keyframes celebrate {
+  0%   { transform: scale(1); }
+  30%  { transform: scale(1.06); }
+  60%  { transform: scale(0.97); }
+  100% { transform: scale(1); }
+}
+
+.celebrate { animation: celebrate 0.5s ease forwards; }
+
+/* =============================================
+   INITIALS MODAL
+   ============================================= */
+#initials-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(13, 13, 26, 0.88);
+}
+
+#initials-modal.hidden { display: none; }
+
+.initials-content {
+  background: var(--bg-primary);
+  border-radius: 16px;
+  overflow: hidden;
+  width: 100%;
+  max-width: 400px;
+  box-shadow: 0 12px 50px rgba(0,0,0,0.35);
+}
+
+.initials-body {
+  padding: 32px 28px 36px;
+  text-align: center;
+}
+
+.initials-icon {
+  font-size: 3rem;
+  margin-bottom: 14px;
+}
+
+.initials-body h2 {
+  font-size: 1.3rem;
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-primary);
+  margin-bottom: 8px;
+}
+
+.initials-sub {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  margin-bottom: 22px;
+  line-height: 1.5;
+}
+
+.initials-label {
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--text-muted);
+  margin-bottom: 12px;
+}
+
+#initials-form {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+#initials-input {
+  width: 130px;
+  padding: 14px;
+  font-size: 2rem;
+  font-weight: 900;
+  text-align: center;
+  text-transform: uppercase;
+  letter-spacing: 0.25em;
+  border: 3px solid #d0d0e0;
+  border-radius: var(--radius);
+  outline: none;
+  background: var(--bg-secondary);
+  color: var(--nbcu-deep-purple);
+  transition: border-color var(--transition);
+}
+
+#initials-input:focus {
+  border-color: var(--nbcu-deep-purple);
+  background: #fff;
+}
+
+#initials-submit {
+  width: 100%;
+  max-width: 220px;
+  padding: 14px 24px;
+}
+
+.initials-error {
+  font-size: 0.8rem;
+  color: var(--nbc-red);
+  font-weight: 600;
+  min-height: 1.2em;
+}
+
+/* =============================================
+   STATS + LEADERBOARD MODALS (shared base)
+   ============================================= */
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.modal.hidden { display: none; }
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+}
+
+.modal-content {
+  position: relative;
+  background: var(--bg-primary);
+  border-radius: 14px;
+  padding: 28px 24px;
+  width: 100%;
+  max-width: 420px;
+  z-index: 201;
+  box-shadow: 0 8px 40px rgba(0,0,0,0.25);
+  max-height: 85vh;
+  overflow-y: auto;
+}
+
+.modal-content h2 {
+  font-size: 1.2rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  text-align: center;
+  margin-bottom: 20px;
+  color: var(--text-primary);
+}
+
+.modal-content h3 {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--text-muted);
+  margin: 18px 0 10px;
+}
+
+.close-btn {
+  position: absolute;
+  top: 14px; right: 16px;
+  background: none;
+  border: none;
+  font-size: 1.6rem;
+  line-height: 1;
+  color: var(--text-muted);
+  cursor: pointer;
+  padding: 0 4px;
+  transition: color var(--transition);
+}
+
+.close-btn:hover { color: var(--text-primary); }
+
+/* Stats summary grid */
+#stats-summary {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  text-align: center;
+}
+
+.stat-block {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.stat-value {
+  font-size: 1.8rem;
+  font-weight: 900;
+  color: var(--nbcu-deep-purple);
+  line-height: 1;
+}
+
+.stat-label {
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+  line-height: 1.3;
+}
+
+/* Score distribution bars */
+#score-distribution {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.dist-row {
+  display: grid;
+  grid-template-columns: 24px 1fr 28px;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.85rem;
+}
+
+.dist-label {
+  font-weight: 700;
+  text-align: right;
+  color: var(--text-muted);
+}
+
+.dist-bar-wrap {
+  background: var(--bg-secondary);
+  border-radius: 4px;
+  height: 22px;
+  overflow: hidden;
+}
+
+.dist-bar {
+  height: 100%;
+  background: var(--nbcu-deep-purple);
+  border-radius: 4px;
+  min-width: 4px;
+  transition: width 0.6s ease;
+}
+
+.dist-bar.highlight { background: var(--peacock-gradient); }
+
+.dist-count {
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+/* =============================================
+   LEADERBOARD MODAL SPECIFICS
+   ============================================= */
+#lb-tabs {
+  display: flex;
+  gap: 0;
+  border-bottom: 2px solid #e0e0ea;
+  margin-bottom: 16px;
+}
+
+.lb-tab {
+  flex: 1;
+  padding: 9px 12px;
+  background: none;
+  border: none;
+  border-bottom: 3px solid transparent;
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: color var(--transition), border-color var(--transition);
+  margin-bottom: -2px;
+}
+
+.lb-tab:hover { color: var(--text-primary); }
+
+.lb-tab.active {
+  color: var(--nbcu-deep-purple);
+  border-bottom-color: var(--nbcu-deep-purple);
+}
+
+#lb-content {
+  min-height: 120px;
+}
+
+.lb-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+.lb-table thead tr {
+  border-bottom: 2px solid #e0e0ea;
+}
+
+.lb-table th {
+  padding: 6px 8px;
+  text-align: left;
+  font-size: 0.65rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+}
+
+.lb-table th:last-child,
+.lb-table td:last-child {
+  text-align: right;
+}
+
+.lb-table tbody tr {
+  border-bottom: 1px solid #f0f0f6;
+  transition: background var(--transition);
+}
+
+.lb-table tbody tr:hover {
+  background: var(--bg-secondary);
+}
+
+.lb-table td {
+  padding: 10px 8px;
+}
+
+.lb-rank {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  font-weight: 600;
+  width: 28px;
+}
+
+.lb-initials {
+  font-size: 1.05rem;
+  font-weight: 900;
+  letter-spacing: 0.12em;
+  color: var(--text-primary);
+}
+
+.lb-value {
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: var(--nbcu-deep-purple);
+}
+
+.lb-rank-1 .lb-initials { color: #C9951A; }
+.lb-rank-2 .lb-initials { color: #8A8A9A; }
+.lb-rank-3 .lb-initials { color: #A05C2C; }
+
+.lb-rank-1 .lb-rank::before { content: '🥇'; }
+.lb-rank-2 .lb-rank::before { content: '🥈'; }
+.lb-rank-3 .lb-rank::before { content: '🥉'; }
+.lb-rank-1 .lb-rank,
+.lb-rank-2 .lb-rank,
+.lb-rank-3 .lb-rank { font-size: 1rem; }
+
+.lb-you {
+  background: rgba(64,0,149,0.06) !important;
+}
+
+.lb-you .lb-initials::after {
+  content: ' (you)';
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  letter-spacing: 0;
+}
+
+.lb-empty {
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  padding: 24px 0;
+}
+
+/* Week points summary in leaderboard */
+.lb-week-summary {
+  background: var(--bg-secondary);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+  margin-bottom: 16px;
+  text-align: center;
+}
+
+.lb-week-summary .week-pts {
+  font-size: 2rem;
+  font-weight: 900;
+  color: var(--nbcu-deep-purple);
+  line-height: 1;
+}
+
+.lb-week-summary .week-pts-label {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--text-muted);
+  margin-top: 3px;
+}
+
+/* =============================================
+   WEEKLY COUNTDOWN TIMER
+   ============================================= */
+#weekly-timer {
+  position: fixed;
+  bottom: 20px;
+  left: 20px;
+  background: var(--bg-dark);
+  color: var(--text-on-dark);
+  padding: 8px 14px;
+  border-radius: 20px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.25);
+  user-select: none;
+}
+
+.timer-icon { font-size: 0.9rem; }
+
+/* =============================================
+   TOAST
+   ============================================= */
+#toast {
+  position: fixed;
+  bottom: 28px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--bg-dark);
+  color: var(--text-on-dark);
+  padding: 12px 24px;
+  border-radius: 30px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  z-index: 999;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+  white-space: nowrap;
+}
+
+#toast.show   { opacity: 1; }
+#toast.hidden { display: none; }
+
+/* =============================================
+   FOOTER
+   ============================================= */
+footer {
+  text-align: center;
+}
+
+footer .peacock-bar {
+  margin-bottom: 14px;
+}
+
+footer p {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  padding-bottom: 16px;
+  letter-spacing: 0.05em;
+}
+
+/* =============================================
+   UTILITY
+   ============================================= */
+.hidden { display: none !important; }
+
+/* =============================================
+   RESPONSIVE
+   ============================================= */
+@media (max-width: 480px) {
+  h1 { letter-spacing: 0.06em; }
+
+  #guess-form { flex-direction: column; }
+
+  #guess-btn { width: 100%; }
+
+  #guess-controls {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .secondary-btn { width: 100%; text-align: center; }
+
+  #stats-summary { grid-template-columns: repeat(2, 1fr); }
+
+  #weekly-timer {
+    bottom: 12px;
+    left: 12px;
+    font-size: 0.72rem;
+    padding: 6px 11px;
+  }
+}

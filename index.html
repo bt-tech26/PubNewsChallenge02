@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PUB NEWS CHALLENGE</title>
+  <meta name="description" content="A weekly book title guessing game. How few clues do you need?">
+  <meta property="og:title" content="PUB NEWS CHALLENGE">
+  <meta property="og:description" content="Can you guess the famous book title? A new challenge every week.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Header -->
+  <header id="header">
+    <div class="peacock-dots" aria-hidden="true">
+      <span class="dot dot-red"></span>
+      <span class="dot dot-orange"></span>
+      <span class="dot dot-yellow"></span>
+      <span class="dot dot-green"></span>
+      <span class="dot dot-blue"></span>
+      <span class="dot dot-purple"></span>
+    </div>
+    <h1>PUB NEWS CHALLENGE</h1>
+    <div class="peacock-bar" aria-hidden="true"></div>
+  </header>
+
+  <!-- Game Info Bar -->
+  <section id="game-info">
+    <span id="week-label"></span>
+    <div class="game-info-btns">
+      <!-- Podium icon → Leaderboard -->
+      <button id="leaderboard-btn" aria-label="View leaderboard" title="Leaderboard">
+        <svg width="22" height="20" viewBox="0 0 22 20" fill="none">
+          <!-- 2nd place (left) -->
+          <rect x="1" y="8" width="6" height="11" rx="1.5" fill="currentColor"/>
+          <!-- 1st place (center, tallest) -->
+          <rect x="8" y="3" width="6" height="16" rx="1.5" fill="currentColor"/>
+          <!-- 3rd place (right) -->
+          <rect x="15" y="11" width="6" height="8" rx="1.5" fill="currentColor"/>
+        </svg>
+      </button>
+      <!-- Profile icon → Personal statistics -->
+      <button id="stats-btn" aria-label="View my statistics" title="My Statistics">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+          <circle cx="10" cy="6.5" r="3.5" fill="currentColor"/>
+          <path d="M2 17.5C2 13.358 5.582 10 10 10s8 3.358 8 7.5" fill="currentColor"/>
+        </svg>
+      </button>
+    </div>
+  </section>
+
+  <!-- Main Game Area -->
+  <main id="game-area">
+
+    <!-- Book Progress Indicator -->
+    <div id="book-progress">
+      <div class="progress-dots" aria-hidden="true">
+        <span class="progress-dot" data-idx="0"></span>
+        <span class="progress-dot" data-idx="1"></span>
+        <span class="progress-dot" data-idx="2"></span>
+      </div>
+      <span id="book-progress-label">Book 1 of 3</span>
+    </div>
+
+    <!-- Clue Cards -->
+    <div id="clues-container" aria-live="polite"></div>
+
+    <!-- Guess Section -->
+    <div id="guess-section">
+      <form id="guess-form" autocomplete="off">
+        <label for="guess-input" class="sr-only">Your guess for the book title</label>
+        <input
+          type="text"
+          id="guess-input"
+          placeholder="Type the book title..."
+          maxlength="100"
+          autofocus
+        >
+        <button type="submit" id="guess-btn">GUESS</button>
+      </form>
+      <div id="guess-controls">
+        <button id="reveal-btn" class="secondary-btn">Reveal Next Clue</button>
+        <p id="guesses-remaining">Guesses remaining: <span id="remaining-count">6</span>/6</p>
+      </div>
+    </div>
+
+    <!-- Previous Guesses -->
+    <div id="guess-history" class="hidden">
+      <h3>Your Guesses</h3>
+      <ol id="guess-list"></ol>
+    </div>
+
+    <!-- Game Over Section -->
+    <div id="game-over" class="hidden">
+      <div id="result-icon"></div>
+      <h2 id="result-title"></h2>
+      <p id="result-meta"></p>
+      <p id="result-score"></p>
+      <p id="result-rating"></p>
+      <div id="result-actions">
+        <button id="share-btn" class="primary-btn">SHARE RESULTS</button>
+        <button id="next-book-btn" class="secondary-btn">Next Book &rarr;</button>
+        <button id="view-leaderboard-btn" class="secondary-btn hidden">View Leaderboard &rarr;</button>
+      </div>
+      <p id="next-game-msg" class="hidden">Come back Tuesday for a new set of challenges!</p>
+    </div>
+  </main>
+
+  <!-- Initials Modal (required before playing) -->
+  <div id="initials-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="initials-title">
+    <div class="modal-content initials-content">
+      <div class="peacock-bar" aria-hidden="true"></div>
+      <div class="initials-body">
+        <div class="initials-icon">📚</div>
+        <h2 id="initials-title">Welcome to Pub News Challenge!</h2>
+        <p class="initials-sub">Three books. Six clues each. How sharp are you?</p>
+        <p class="initials-label">Enter your initials to track your score</p>
+        <form id="initials-form" autocomplete="off">
+          <input
+            type="text"
+            id="initials-input"
+            maxlength="3"
+            placeholder="ABC"
+            aria-label="Your initials (2-3 letters)"
+            autocomplete="off"
+          >
+          <button type="submit" class="primary-btn" id="initials-submit">Let&rsquo;s Play!</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Stats Modal -->
+  <div id="stats-modal" class="modal hidden" role="dialog" aria-labelledby="stats-title">
+    <div class="modal-overlay"></div>
+    <div class="modal-content">
+      <button id="close-stats" class="close-btn" aria-label="Close">&times;</button>
+      <h2 id="stats-title">Your Statistics</h2>
+      <div id="stats-summary"></div>
+      <h3>Score Distribution</h3>
+      <div id="score-distribution"></div>
+    </div>
+  </div>
+
+  <!-- Leaderboard Modal -->
+  <div id="leaderboard-modal" class="modal hidden" role="dialog" aria-labelledby="lb-title">
+    <div class="modal-overlay"></div>
+    <div class="modal-content">
+      <button id="close-leaderboard" class="close-btn" aria-label="Close">&times;</button>
+      <h2 id="lb-title">Leaderboard</h2>
+      <div id="lb-tabs" role="tablist">
+        <button class="lb-tab active" data-lb-tab="points" role="tab" aria-selected="true">Points</button>
+        <button class="lb-tab" data-lb-tab="streak" role="tab" aria-selected="false">Streak</button>
+      </div>
+      <div id="lb-content"></div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="hidden" role="alert"></div>
+
+  <!-- Weekly Countdown Timer -->
+  <div id="weekly-timer" aria-live="polite" aria-label="Time until next weekly challenge">
+    <span class="timer-icon">⏱</span>
+    <span id="timer-display">Loading...</span>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <div class="peacock-bar" aria-hidden="true"></div>
+    <p>&copy; 2026 PUB NEWS CHALLENGE</p>
+  </footer>
+
+  <!-- Firebase SDK (loaded only if config is present) -->
+  <script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-firestore-compat.js"></script>
+  <script src="firebase-config.js"></script>
+
+  <script src="books.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
